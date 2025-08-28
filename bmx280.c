@@ -320,10 +320,7 @@ static esp_err_t bmx280_probe(bmx280_t *bmx280)
     if (err != ESP_OK) ESP_LOGE("bmx280", "Sensor not found at 0x76 , Please check the address.");
     return err;
     #else
-    err = bmx280_device_create(bmx280, 0x76);
-    if (err != ESP_OK) return err;
-    if ((err = bmx280_probe_address(bmx280)) != ESP_OK)
-    {
+    
         err = bmx280_device_create(bmx280, 0x77);
         if (err != ESP_OK) return err;
         if ((err = bmx280_probe_address(bmx280)) != ESP_OK)
@@ -332,7 +329,7 @@ static esp_err_t bmx280_probe(bmx280_t *bmx280)
             bmx280->i2c_dev = NULL;
             bmx280->chip_id = 0xAD;
         }
-    }
+    
     return err;
     #endif
     #endif
